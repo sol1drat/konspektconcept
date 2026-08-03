@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="light" data-lang="ka">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>კონსპექტი</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@400;500;600;700;800;900&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+<!--
+  ============================================================
+  KONSPEKT — MODERN EDITORIAL LIBRARY (v3)
+  - Responsive: desktop sidebar + mobile bottom nav
+  - Georgian primary, EN toggle
+  - Minimal: no hero clutter, no XP/LVL
+  - Dark mode with persistence
+  ============================================================
+-->
+</head>
+<body>
+
+<!-- ============================================== -->
+<!-- ONBOARDING (3-stage: school → grade → confirm)  -->
+<!-- ============================================== -->
+<div class="onboarding" id="onboarding">
+  <div class="ob-bg">
+    <div class="ob-grain"></div>
+  </div>
+
+  <div class="ob-container">
+
+    <!-- Brand header (shared across stages) -->
+    <div class="ob-brand">
+      <h1 class="ob-title">კონსპექტი</h1>
+      <p class="ob-desc" data-i18n="ob.desc">სწრაფი მზადება გამოცდებისთვის</p>
+    </div>
+
+    <!-- Stage 1: School selection -->
+    <div class="ob-stage is-active" data-stage="1">
+      <div class="ob-field">
+        <label class="ob-label" for="ob-school" data-i18n="ob.school">სკოლა</label>
+        <div class="ob-select-wrap">
+          <select id="ob-school" class="ob-select">
+            <option value="" disabled selected data-i18n="ob.school.placeholder">— აირჩიე სკოლა —</option>
+            <option value="vekua">ა. რამიაშვილის სახ. ვეკუას ფიზ-მათ სკოლა №42</option>
+            <option value="n64">მე-64 საჯარო სკოლა</option>
+            <option value="exp1">პირველი ექსპერიმენტული №1</option>
+            <option value="n21">ნ. სტურუას სახ. სკოლა №21</option>
+            <option value="n1">მე-1 კლასიკური გიმნაზია</option>
+            <option value="other" data-i18n="ob.other">სხვა</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stage 2: Grade selection -->
+    <div class="ob-stage" data-stage="2">
+      <div class="ob-field">
+        <label class="ob-label" data-i18n="ob.grade">კლასი</label>
+        <div class="ob-grades">
+          <button class="ob-grade" data-grade="9">IX</button>
+          <button class="ob-grade" data-grade="10">X</button>
+          <button class="ob-grade" data-grade="11">XI</button>
+          <button class="ob-grade" data-grade="12">XII</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress dots -->
+    <div class="ob-progress">
+      <span class="op-dot is-active" data-prog="1"></span>
+      <span class="op-line"></span>
+      <span class="op-dot" data-prog="2"></span>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm modal (stage 3) -->
+<div class="ob-modal-overlay" id="ob-confirm" hidden>
+  <div class="ob-modal">
+    <h3 class="obm-title" data-i18n="ob.confirm.title">დაადასტურე</h3>
+    <div class="obm-summary">
+      <div class="obm-row">
+        <span class="obm-key" data-i18n="ob.school">სკოლა</span>
+        <strong class="obm-val" id="obm-school">—</strong>
+      </div>
+      <div class="obm-row">
+        <span class="obm-key" data-i18n="ob.grade">კლასი</span>
+        <strong class="obm-val" id="obm-grade">—</strong>
+      </div>
+    </div>
+    <div class="obm-actions">
+      <button class="obm-btn obm-cancel" id="obm-cancel" data-i18n="ob.cancel">გაუქმება</button>
+      <button class="obm-btn obm-confirm" id="obm-confirm" data-i18n="ob.confirm">დადასტურება</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================== -->
+<!-- APP SHELL                                       -->
+<!-- ============================================== -->
+<div class="app" id="app" hidden>
+
+  <!-- ===== Sidebar (desktop only) ===== -->
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      <span class="header-logo">კონსპექტი</span>
+      <span class="header-section" id="header-section" hidden></span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item is-active" data-tab="konspekt">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span class="nav-label" data-i18n="nav.konspekt">კონსპექტი</span>
+      </button>
+      <button class="nav-item" data-tab="exam">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+        <span class="nav-label" data-i18n="nav.exam">გამოცდა</span>
+      </button>
+      <button class="nav-item" data-tab="upload">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        <span class="nav-label" data-i18n="nav.upload">ატვირთვა</span>
+      </button>
+      <button class="nav-item" data-tab="profile">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="nav-label" data-i18n="nav.profile">პროფილი</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-foot">
+      <button class="header-avatar" data-goto-tab="profile">ჯ</button>
+      <div class="sf-info">
+        <strong class="sf-name" data-i18n="user.name">ჯუმბერი ტ.</strong>
+        <span class="sf-meta">ვეკუა №42 · XII</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===== Main column ===== -->
+  <div class="main-col">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <button class="header-back" id="header-back" hidden aria-label="Back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+      <span class="topbar-title" id="topbar-title">კონსპექტი</span>
+      <div class="topbar-right">
+        <div class="credits-pill" title="Credits">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9 10h6M9 14h6"/></svg>
+          <span>245</span>
+        </div>
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+        <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+          <span class="lt-current">KA</span>
+          <span class="lt-arrow">⇄</span>
+          <span class="lt-other">EN</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Screens -->
+    <main class="main" id="main">
+
+      <!-- ============================================ -->
+      <!-- KONSPEKT HOME                                 -->
+      <!-- ============================================ -->
+      <section class="screen is-active" data-screen="konspekt-home">
+        <button class="continue-card" data-action="continue">
+          <div class="cc-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+          </div>
+          <div class="cc-body">
+            <span class="cc-label" data-i18n="continue">გააგრძელე</span>
+            <strong class="cc-title" data-i18n="continue.title">ფიზიკა · თავი IV · გაკვეთილი 2</strong>
+            <div class="cc-progress">
+              <div class="cc-bar"><div class="cc-fill" style="width:60%"></div></div>
+              <span data-i18n="continue.progress">60% წაკითხული</span>
+            </div>
+          </div>
+        </button>
+
+        <div class="section-head">
+          <h3 data-i18n="subjects">საგნები</h3>
+          <span class="section-meta" data-i18n="subjects.meta">8 საგანი · 240+ გაკვეთილი</span>
+        </div>
+
+        <div class="subjects-grid" id="konspekt-subjects"></div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- KONSPEKT CHAPTERS                             -->
+      <!-- ============================================ -->
+      <section class="screen" data-screen="konspekt-chapters">
+        <div class="section-head">
+          <h3 id="kc-title">ფიზიკა</h3>
+          <span class="section-meta" id="kc-meta">6 თავი</span>
+        </div>
+        <div class="chapter-list" id="chapter-list"></div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- KONSPEKT LESSONS                              -->
+      <!-- ============================================ -->
+      <section class="screen" data-screen="konspekt-lessons">
+        <div class="section-head">
+          <h3 id="kl-title">თავი IV — მექანიკური რხევები</h3>
+          <span class="section-meta" id="kl-meta">4 გაკვეთილი</span>
+        </div>
+        <div class="lesson-list" id="lesson-list"></div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- KONSPEKT SUMMARY                              -->
+      <!-- ============================================ -->
+      <section class="screen" data-screen="konspekt-summary">
+        <div class="summary-head">
+          <div class="kicker" id="ks-kicker">ფიზიკა · თავი IV · გაკვეთილი 2</div>
+          <h2 class="summary-title" id="ks-title">მათემატიკური ქანქარა</h2>
+          <div class="summary-meta">
+            <span class="meta-time" data-i18n="read.time">წაკითხვა: 4 წთ</span>
+            <span class="meta-dot">·</span>
+            <span class="meta-author" data-i18n="source.ai">წყარო: AI-გენერირებული</span>
+          </div>
+        </div>
+
+        <div class="source-toggle">
+          <button class="st-btn is-on" data-source="ai" data-i18n="source.ai.short">AI-გენერირებული</button>
+          <button class="st-btn" data-source="textbook" data-i18n="source.textbook">სახელმძღვანელო</button>
+          <button class="st-btn" data-source="student">
+            <span data-i18n="source.student">სტუდენტის</span> <span class="st-count">3</span>
+          </button>
+        </div>
+
+        <article class="summary-body">
+          <p class="dropcap">
+            <span class="drop">მ</span>ათემატიკური ქანქარა — იდეალიზებული ფიზიკური მოდელია, რომელშიც
+            მატერიალური წერტილი m მასით უწყვეტ, წონასწორობის არმქონე თოკზეა დაკიდებული.
+            როცა ქანქარას გადავხარავთ მცირე კუთხით და ვტოვებთ, ის ჰარმონიულ რხევას იწყებს.
+          </p>
+
+          <h3 class="summary-h" data-i18n="summary.formulas">მთავარი ფორმულები</h3>
+          <div class="formula-block">
+            <div class="formula">
+              <span class="f-label" data-i18n="formula.period">პერიოდი</span>
+              <span class="f-eq">T = 2π√(L/g)</span>
+            </div>
+            <div class="formula">
+              <span class="f-label" data-i18n="formula.freq">სიხშირე</span>
+              <span class="f-eq">f = 1/T</span>
+            </div>
+            <div class="formula">
+              <span class="f-label" data-i18n="formula.omega">კუთხური სიხშირე</span>
+              <span class="f-eq">ω = √(g/L)</span>
+            </div>
+          </div>
+
+          <h3 class="summary-h" data-i18n="summary.thesis">ძირითადი თეზისები</h3>
+          <ol class="thesis-list">
+            <li><strong data-i18n="thesis.1">პერიოდი არ არის დამოკიდებული ამპლიტუდაზე</strong> — მცირე რხევებისთვის (იზოქრონიზმი).</li>
+            <li><strong data-i18n="thesis.2">პერიოდი არ არის დამოკიდებული მასაზე</strong> — მხოლოდ თოკის სიგრძეზე L და თავისუფალი ვარდნის აჩქარებაზე g.</li>
+            <li><strong data-i18n="thesis.3">გალილეომ პირველმა შენიშნა</strong> ეს თვისება 1602 წელს, რაც საათების ზუსტ მუშაობას უდევდა საფუძვლად.</li>
+          </ol>
+
+          <h3 class="summary-h" data-i18n="summary.example">რეალური მაგალითი</h3>
+          <p data-i18n="example.text">
+            თუ ქანქარას თოკის სიგრძე 1 მეტრია, პერიოდი იქნება T ≈ 2π√(1/9.8) ≈ 2.01 წამი.
+            ეს ნიშნავს, რომ ქანქარა წუთში დაახლოებით 30 რხევას ასრულებს — სწორედ ეს გამოიყენება ძველი კედლის საათებში.
+          </p>
+        </article>
+
+        <div class="card-section">
+          <div class="cs-head">
+            <h3 data-i18n="flashcards">ფლეშბარათები</h3>
+            <span class="cs-meta" id="fc-count">1 / 6</span>
+          </div>
+          <div class="flashcard" id="fc-1">
+            <div class="fc-face fc-front">
+              <span class="fc-label" data-i18n="fc.question">კითხვა</span>
+              <p class="fc-text" data-i18n="fc.q1">ქანქარას პერიოდი რაზეა დამოკიდებული?</p>
+              <span class="fc-hint" data-i18n="fc.flip">↻ შეაბრუნე</span>
+            </div>
+            <div class="fc-face fc-back">
+              <span class="fc-label" data-i18n="fc.answer">პასუხი</span>
+              <p class="fc-text" data-i18n="fc.a1">მხოლოდ თოკის სიგრძეზე (L) და თავისუფალი ვარდნის აჩქარებაზე (g). არ არის დამოკიდებული ამპლიტუდაზე ან მასაზე.</p>
+              <span class="fc-hint" data-i18n="fc.back">↻ უკან</span>
+            </div>
+          </div>
+          <div class="fc-nav">
+            <button class="fc-btn" data-fc="prev" data-i18n="prev">← წინა</button>
+            <button class="fc-btn" data-fc="next" data-i18n="next">შემდეგი →</button>
+          </div>
+        </div>
+
+        <div class="card-section">
+          <div class="cs-head">
+            <h3 data-i18n="visualizer">ვიზუალიზაცია</h3>
+          </div>
+          <div class="visualizer">
+            <svg viewBox="0 0 280 180" class="viz-svg">
+              <line x1="100" y1="20" x2="180" y2="20" stroke="currentColor" stroke-width="2" opacity="0.4"/>
+              <line x1="105" y1="20" x2="100" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <line x1="115" y1="20" x2="110" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <line x1="125" y1="20" x2="120" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <line x1="135" y1="20" x2="130" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <line x1="145" y1="20" x2="140" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <line x1="155" y1="20" x2="150" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <line x1="165" y1="20" x2="160" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <line x1="175" y1="20" x2="170" y2="28" stroke="currentColor" stroke-width="1.5" opacity="0.4"/>
+              <line x1="140" y1="20" x2="180" y2="130" stroke="currentColor" stroke-width="1.5" opacity="0.6"/>
+              <circle cx="180" cy="135" r="14" fill="var(--accent)"/>
+              <path d="M 100 130 Q 140 90 180 130" stroke="var(--accent)" stroke-width="1" fill="none" opacity="0.3" stroke-dasharray="3 3"/>
+              <text x="125" y="115" fill="var(--accent)" font-size="11" font-family="JetBrains Mono">θ</text>
+              <text x="150" y="80" fill="currentColor" font-size="11" font-family="JetBrains Mono" opacity="0.6">L</text>
+            </svg>
+            <div class="viz-formula">T = 2π√(L/g)</div>
+          </div>
+        </div>
+
+        <div class="cta-stack">
+          <button class="btn-primary" data-action="exam-from-summary">
+            <span data-i18n="cta.exam">ამ მასალიდან გამოცდის შექმნა</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </button>
+          <button class="btn-ghost" data-action="save" data-i18n="cta.save">შენახვა პროფილში</button>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- EXAM HOME                                      -->
+      <!-- ============================================ -->
+      <section class="screen" data-screen="exam-home">
+        <div class="section-head">
+          <h3 data-i18n="choose.subject">არჩიე საგანი</h3>
+          <span class="section-meta" data-i18n="exam.count">312 გამოცდა არქივში</span>
+        </div>
+
+        <div class="subjects-grid" id="exam-subjects"></div>
+
+        <div class="info-strip">
+          <div class="is-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          </div>
+          <div class="is-text">
+            <strong data-i18n="how.title">როგორ მუშაობს?</strong>
+            <span data-i18n="how.body">კონსპექტი იყენებს სხვა სტუდენტების მიერ ატვირთულ გამოცდებს, აერთიანებს მათ და AI-თი ქმნის ახალ ნიმუშს.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- EXAM PERIODS                                   -->
+      <!-- ============================================ -->
+      <section class="screen" data-screen="exam-periods">
+        <div class="section-head">
+          <h3 id="ep-title">ფიზიკა</h3>
+          <span class="section-meta" data-i18n="choose.period">არჩიე პერიოდი</span>
+        </div>
+        <div class="period-list" id="period-list"></div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- EXAM LIST                                      -->
+      <!-- ============================================ -->
+      <section class="screen" data-screen="exam-list">
+        <div class="section-head">
+          <h3 id="el-title">ზამთარი 2026</h3>
+          <span class="section-meta" id="el-meta">12 ნიმუში არქივში</span>
+        </div>
+
+        <div class="mode-toggle">
+          <button class="mt-btn is-on" data-mode="generate">
+            <div class="mt-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="mt-text">
+              <strong data-i18n="mode.ai">AI გენერაცია</strong>
+              <span data-i18n="mode.ai.sub">ახალი, პერსონალური გამოცდა</span>
+            </div>
+          </button>
+          <button class="mt-btn" data-mode="community">
+            <div class="mt-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="mt-text">
+              <strong data-i18n="mode.community">საზოგადოებრივი</strong>
+              <span data-i18n="mode.community.sub">სტუდენტების მიერ შექმნილი</span>
+            </div>
+          </button>
+        </div>
+
+        <div class="generate-panel" id="generate-panel">
+          <div class="gp-stats">
+            <div class="gp-stat">
+              <span class="gp-num">12</span>
+              <span class="gp-label" data-i18n="stat.samples">ნიმუში</span>
+            </div>
+            <div class="gp-stat">
+              <span class="gp-num">90 წთ</span>
+              <span class="gp-label" data-i18n="stat.duration">ხანგრძლივობა</span>
+            </div>
+            <div class="gp-stat">
+              <span class="gp-num">100</span>
+              <span class="gp-label" data-i18n="stat.score">მაქს. ქულა</span>
+            </div>
+          </div>
+          <div class="gp-cost">
+            <span data-i18n="cost">ღირებულება</span>
+            <strong>15 კრედიტი</strong>
+          </div>
+          <button class="btn-primary btn-generate" id="generate-exam-btn">
+            <span class="btn-label">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+              <span data-i18n="generate">გამოცდის გენერაცია</span>
+            </span>
+            <span class="btn-loader" hidden>
+              <span class="spinner"></span>
+              <span data-i18n="generating">მიმდინარეობს შედგენა…</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="community-list" id="community-list" hidden>
+          <div class="section-head">
+            <h3 data-i18n="community.exams">სტუდენტების მიერ შექმნილი</h3>
+            <span class="section-meta">8</span>
+          </div>
+          <div class="exam-cards" id="community-exam-cards"></div>
+        </div>
+
+        <div class="exam-result" id="exam-result" hidden>
+          <div class="er-head">
+            <div class="er-badge" data-i18n="new">ახალი</div>
+            <h3 data-i18n="generated.exam">გენერირებული გამოცდა</h3>
+            <p id="er-meta">ფიზიკა · ზამთარი 2026 · 90 წთ</p>
+          </div>
+          <div class="er-stats">
+            <div class="ers"><strong>4</strong><span data-i18n="questions">ამოცანა</span></div>
+            <div class="ers"><strong>90 წთ</strong><span data-i18n="duration">დრო</span></div>
+            <div class="ers"><strong>100</strong><span data-i18n="score">ქულა</span></div>
+          </div>
+          <div class="er-questions">
+            <div class="erq">
+              <span class="erq-num">1</span>
+              <div>
+                <p data-i18n="q1">მათემატიკური ქანქარას პერიოდი 1 მ სიგრძის თოკისთვის რამდენია? (g = 9.8 m/s²)</p>
+                <span class="erq-meta">20 ქულა</span>
+              </div>
+            </div>
+            <div class="erq">
+              <span class="erq-num">2</span>
+              <div>
+                <p data-i18n="q2">ახსენი რეზონანსის მოვლენა და მოიყვანე მაგალითი ყოველდღიური ცხოვრებიდან.</p>
+                <span class="erq-meta">25 ქულა</span>
+              </div>
+            </div>
+            <div class="erq">
+              <span class="erq-num">3</span>
+              <div>
+                <p data-i18n="q3">გამოთვალე სიხშირე, თუ პერიოდია 0.5 წამი.</p>
+                <span class="erq-meta">25 ქულა</span>
+              </div>
+            </div>
+            <div class="erq">
+              <span class="erq-num">4</span>
+              <div>
+                <p data-i18n="q4">შეადარე ჰარმონიული და არაჰარმონიული რხევები. მოიყვანე მაგალითები.</p>
+                <span class="erq-meta">30 ქულა</span>
+              </div>
+            </div>
+          </div>
+          <div class="er-actions">
+            <button class="btn-primary">
+              <span data-i18n="start.test">ტესტის დაწყება</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <button class="btn-ghost" data-i18n="download.pdf">PDF-ის ჩამოტვირთვა</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- UPLOAD                                         -->
+      <!-- ============================================ -->
+      <section class="screen" data-screen="upload">
+        <div class="upload-toggle">
+          <button class="ut-btn is-on" data-ut="exam">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <span data-i18n="upload.exam">გამოცდა</span>
+          </button>
+          <button class="ut-btn" data-ut="summary">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span data-i18n="upload.summary">კონსპექტი</span>
+          </button>
+        </div>
+
+        <div class="upload-form">
+          <div class="uf-row">
+            <label class="uf-field">
+              <span class="uf-label" data-i18n="subject">საგანი</span>
+              <select class="uf-input">
+                <option data-i18n="subj.physics">ფიზიკა</option>
+                <option data-i18n="subj.math">მათემატიკა</option>
+                <option data-i18n="subj.history">ისტორია</option>
+                <option data-i18n="subj.biology">ბიოლოგია</option>
+                <option data-i18n="subj.chemistry">ქიმია</option>
+                <option data-i18n="subj.georgian">ქართული ლიტ-რა</option>
+              </select>
+            </label>
+            <label class="uf-field">
+              <span class="uf-label" data-i18n="period">პერიოდი</span>
+              <select class="uf-input">
+                <option data-i18n="period.w2026">ზამთარი 2026</option>
+                <option data-i18n="period.s2026">გაზაფხული 2026</option>
+                <option data-i18n="period.f2025">შემოდგომა 2025</option>
+              </select>
+            </label>
+          </div>
+          <label class="uf-field">
+            <span class="uf-label" data-i18n="date">თარიღი</span>
+            <input type="text" class="uf-input" value="2026 წ. 15 იანვარი" />
+          </label>
+
+          <div class="dropzone" id="dropzone">
+            <div class="dz-inner">
+              <div class="dz-icon">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              </div>
+              <div class="dz-title" id="dz-title" data-i18n="dz.title">ჩააგდე ფაილი ან დააჭირე არჩევას</div>
+              <div class="dz-sub" id="dz-sub">PDF, JPG, DOCX · 20 MB</div>
+            </div>
+            <input type="file" hidden />
+          </div>
+        </div>
+
+        <div class="reward-card">
+          <div class="rc-head">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <strong data-i18n="reward">შენი ჯილდო</strong>
+          </div>
+          <div class="rc-list">
+            <div class="rc-item">
+              <span data-i18n="reward.upload">გამოცდის ატვირთვა</span>
+              <strong>+45 კრედიტი</strong>
+            </div>
+            <div class="rc-item">
+              <span data-i18n="reward.first">პირველი ატვირთვის ბონუს</span>
+              <strong>+20 კრედიტი</strong>
+            </div>
+            <div class="rc-item rc-total">
+              <span data-i18n="reward.total">სულ მიიღება</span>
+              <strong>+65 კრედიტი</strong>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-primary" data-i18n="submit">გაგზავნა</button>
+      </section>
+
+      <!-- ============================================ -->
+      <!-- PROFILE                                        -->
+      <!-- ============================================ -->
+      <section class="screen" data-screen="profile">
+        <div class="profile-head">
+          <div class="ph-avatar">ჯ</div>
+          <div class="ph-info">
+            <h2 class="ph-name" data-i18n="user.name">ჯუმბერი ტ.</h2>
+            <p class="ph-meta">ვეკუა №42 · XII კლასი</p>
+          </div>
+        </div>
+
+        <div class="credits-block">
+          <div class="cb-amount">
+            <span class="cb-num">245</span>
+            <span class="cb-label" data-i18n="credits">კრედიტი</span>
+          </div>
+          <button class="btn-ghost small" data-i18n="use.credits">ქულების გამოყენება</button>
+        </div>
+
+        <div class="quick-stats">
+          <div class="qs">
+            <span class="qs-num">23</span>
+            <span class="qs-label" data-i18n="stat.tests">გაკეთებული ტესტი</span>
+          </div>
+          <div class="qs">
+            <span class="qs-num">7</span>
+            <span class="qs-label" data-i18n="stat.uploads">ატვირთული</span>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3 data-i18n="recent.activity">ბოლო აქტივობა</h3>
+        </div>
+
+        <div class="activity-list">
+          <div class="al-item">
+            <div class="al-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="al-body">
+              <strong data-i18n="act.exam">გამოცდა დასრულდა</strong>
+              <span>ფიზიკა · ზამთარი 2026 · 12/15</span>
+            </div>
+          </div>
+          <div class="al-item">
+            <div class="al-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+            </div>
+            <div class="al-body">
+              <strong data-i18n="act.upload">ფაილი ატვირთულია</strong>
+              <span>ქიმიის გამოცდა · 28 ივლ.</span>
+            </div>
+          </div>
+          <div class="al-item">
+            <div class="al-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            </div>
+            <div class="al-body">
+              <strong data-i18n="act.read">კონსპექტი წაკითხული</strong>
+              <span>ინტეგრალი · 30 ივლ.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-head">
+          <h3 data-i18n="settings">პარამეტრები</h3>
+        </div>
+
+        <div class="settings-list">
+          <button class="sl-item">
+            <span class="sl-label" data-i18n="setting.school">სკოლა და კლასი</span>
+            <span class="sl-value">ვეკუა №42 · XII</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="sl-item" id="setting-theme-btn">
+            <span class="sl-label" data-i18n="setting.theme">თემა</span>
+            <span class="sl-value" id="setting-theme">ღია</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="sl-item" id="setting-lang-btn">
+            <span class="sl-label" data-i18n="setting.lang">ენა</span>
+            <span class="sl-value" id="setting-lang">ქართული</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+          <button class="sl-item sl-danger">
+            <span class="sl-label" data-i18n="setting.logout">გასვლა</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+
+        <div class="profile-footer">
+          <p>კონსპექტი v2026.1 · შექმნილი საქართველოში</p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ===== Bottom Nav (mobile only) ===== -->
+  <nav class="bottom-nav">
+    <button class="nav-item is-active" data-tab="konspekt">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <span class="nav-label" data-i18n="nav.konspekt">კონსპექტი</span>
+    </button>
+    <button class="nav-item" data-tab="exam">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+      <span class="nav-label" data-i18n="nav.exam">გამოცდა</span>
+    </button>
+    <button class="nav-item" data-tab="upload">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+      <span class="nav-label" data-i18n="nav.upload">ატვირთვა</span>
+    </button>
+    <button class="nav-item" data-tab="profile">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      <span class="nav-label" data-i18n="nav.profile">პროფილი</span>
+    </button>
+  </nav>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
